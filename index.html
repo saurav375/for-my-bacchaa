@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Anushree</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-accent: #ff85a1;
+            --blue-accent: #74b9ff;
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s ease; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #a1c4fd 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 35px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .section { display: none; }
+        .active { display: block; animation: fadeIn 0.6s forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #d63031; font-size: 2.5rem; margin: 15px 0; }
+        
+        .btn-action {
+            background: linear-gradient(45deg, var(--pink-accent), var(--blue-accent));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 80%;
+        }
+
+        .progress-container { width: 100%; height: 12px; background: #eee; border-radius: 10px; margin: 25px 0; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: var(--pink-accent); }
+
+        .note-item {
+            background: #fff;
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .note-item.opened { background: #fff0f3; border-color: var(--pink-accent); }
+        .hidden-msg { display: none; padding-top: 10px; color: #636e72; font-style: italic; font-size: 0.9rem; }
+
+        .final-box { 
+            background: #fff; 
+            padding: 20px; 
+            border-radius: 20px; 
+            border: 2px dashed var(--pink-accent); 
+            margin-top: 20px; 
+            text-align: left; 
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <!-- STEP 1 -->
+        <div id="step1" class="section active">
+            <!-- Stable Bear GIF -->
+            <img src="https://media.tenor.com/79_u88mD_30AAAAi/milk-and-mocha-bear.gif" width="140" alt="Cute Bear">
+            <h1>Hey Anushree cutiepie</h1>
+            <p>Do you even know how cute you are?</p>
+            <button class="btn-action" onclick="startExperience()">Check</button>
+        </div>
+
+        <!-- STEP 2: LOADING -->
+        <div id="step2" class="section">
+            <p>Measuring your cuteness... ⏳</p>
+            <div id="loader-num" style="font-size: 3rem; font-weight: bold; color: var(--pink-accent);">0%</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="p-bar"></div>
+            </div>
+            <div id="warning-box" style="display:none">
+                <h3 style="color: #ff4d4d;">Warning: Too cute to handle!</h3>
+                <button class="btn-action" onclick="showStep(3)">Continue</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: NOTES -->
+        <div id="step3" class="section">
+            <div style="font-size: 4rem; margin-bottom: 10px;">💖</div>
+            <p><b>Tap each one to reveal</b></p>
+            <div class="note-item" onclick="revealNote(this, 1)">click Cutieee ❤️ <div class="hidden-msg">I messed up... and i'm really sorry for that...</div></div>
+            <div class="note-item" onclick="revealNote(this, 2)">click Cutieee ❤️ <div class="hidden-msg">I promise i won't leave you</div></div>
+            <div class="note-item" onclick="revealNote(this, 3)">click Cutieee ❤️ <div class="hidden-msg">Please forgive me.... you are very valuable to me</div></div>
+            <button id="see-more-btn" class="btn-action" style="display:none" onclick="showStep(4)">See More</button>
+        </div>
+
+        <!-- STEP 4: FINAL -->
+        <div id="step4" class="section">
+            <p>A little note for you...</p>
+            <div style="font-size: 3.5rem; margin: 15px 0;">✉️</div>
+            <button class="btn-action" style="width: 70px; height: 70px; border-radius: 50%; padding: 0;" onclick="revealLetter()">💖🌻</button>
+            
+            <div id="final-letter" style="display:none">
+                <!-- Stable Flower Bear GIF -->
+                <img src="https://media.tenor.com/X_v7K7IuU54AAAAi/mocha-bear-flower.gif" width="120" style="margin-top: 20px;">
+                <div class="final-box">
+                    <p>I'm really sorry, my love. I upset the most precious and adorable person in my life — You 🤗</p>
+                    <p>Please forgive me my <b>PUCHUu😘💖</b> I won't leave you in this life or any other life. I promise.</p>
+                    <h2 style="color: var(--pink-accent); text-align: center; margin-top: 15px;">I Love You</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div id="music-player" style="position: fixed; top: -100px;"></div>
+
+    <script>
+        function startExperience() {
+            // Updated YouTube embed with autoplay and no controls
+            document.getElementById('music-player').innerHTML = 
+                `<iframe width="100" height="100" src="https://www.youtube.com/embed/0n18ON2FoEY?autoplay=1&loop=1&playlist=0n18ON2FoEY" frameborder="0" allow="autoplay"></iframe>`;
+            
+            showStep(2);
+
+            let percent = 0;
+            const num = document.getElementById('loader-num');
+            const bar = document.getElementById('p-bar');
+            
+            const countUp = setInterval(() => {
+                percent += 20;
+                num.innerText = percent + "%";
+                bar.style.width = (percent/10) + "%";
+                
+                if(percent >= 1000) {
+                    clearInterval(countUp);
+                    document.getElementById('warning-box').style.display = 'block';
+                }
+            }, 30); // Completes in approx 1.5 seconds
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+        }
+
+        let notesOpened = 0;
+        function revealNote(el, id) {
+            if(!el.classList.contains('opened')) {
+                el.classList.add('opened');
+                el.querySelector('.hidden-msg').style.display = 'block';
+                notesOpened++;
+                if(notesOpened === 3) {
+                    document.getElementById('see-more-btn').style.display = 'inline-block';
+                }
+            }
+        }
+
+        function revealLetter() {
+            document.getElementById('final-letter').style.display = 'block';
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
